@@ -40,6 +40,8 @@ BlackEngine-Story/
 - `NewRunner`、`AddListener`、`SetVar`、`GetVar`、`EvalCondition`、`VisibleChoices`
 - `Start`、`StartStory`、`Advance`、`Choose`、`Update`、`HasRecord`、`DrainCommands`、`DrainEvents`
 
+`NewRunner` 保存脚本快照。`NodeById`、`VisibleChoices` 和 `DrainCommands` 返回独立数据，嵌套选项和命令也会复制。`AddListener` 保留已注册的监听器，供后续事件回调。
+
 完整签名与类字段见 `src/Lib.wang`。
 
 ## 资源说明
@@ -48,7 +50,9 @@ BlackEngine-Story/
 
 ## 构建与测试
 
-```bash
+首次使用空缓存时，运行 `wang get --update .` 并核对 `wang.lock` 中的 `wjson` 版本。
+
+```powershell
 # VM 测试
 wang test tests/Story.test.wang
 wang test tests/Resources.test.wang

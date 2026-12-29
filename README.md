@@ -40,6 +40,8 @@ BlackEngine-Story/
 - `NewRunner`, `AddListener`, `SetVar`, `GetVar`, `EvalCondition`, `VisibleChoices`
 - `Start`, `StartStory`, `Advance`, `Choose`, `Update`, `HasRecord`, `DrainCommands`, `DrainEvents`
 
+`NewRunner` takes a snapshot of the script. `NodeById`, `VisibleChoices` and `DrainCommands` return independent data, including nested options and commands. `AddListener` keeps the registered listener active for future callbacks.
+
 See `src/Lib.wang` for full signatures and class fields.
 
 ## Resources
@@ -48,7 +50,9 @@ See `src/Lib.wang` for full signatures and class fields.
 
 ## Build and Test
 
-```bash
+With an empty package cache, run `wang get --update .` and review the resolved `wjson` revision in `wang.lock`.
+
+```powershell
 # run VM tests
 wang test tests/Story.test.wang
 wang test tests/Resources.test.wang

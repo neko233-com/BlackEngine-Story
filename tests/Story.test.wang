@@ -306,3 +306,22 @@ Hi
     AssertEq(r3.State, st.STORY_ENDED);
     Assert(!st.Choose(r3, 0));
 }
+
+@Test
+fn RunnerAndNodeSnapshots() {
+    const script = st.Parse(RuntimeMd());
+    const node = st.NodeById(script, "n1");
+    node.Commands.Get(0).Type = "changed";
+    AssertEq(st.NodeById(script, "n1").Commands.Get(0).Type, "bgm");
+    const runner = st.NewRunner(script);
+    script.Nodes.Get(0).Content = "changed";
+    Assert(st.StartStory(runner));
+    AssertEq(runner.Current.Content, "Hello");
+    const pending = st.DrainCommands(runner);
+    pending.Get(0).Type = "changed";
+    AssertEq(runner.Current.Commands.Get(0).Type, "bgm");
+    Assert(st.Advance(runner));
+    const options = st.VisibleChoices(runner);
+    options.Get(0).Text = "changed";
+    AssertEq(st.VisibleChoices(runner).Get(0).Text, "Normal");
+}
